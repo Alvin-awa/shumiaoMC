@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MC树苗生存服务器 - 插件列表</title>
+    <style>
+        /* 黄蓝绿主题色调 */
+        :root {
+            --yellow: #FFD700;
+            --blue: #1E90FF;
+            --green: #32CD32;
+            --light-bg: #f8f9fa;
+            --dark-text: #333;
+            --table-border: #dee2e6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f7ff 100%);
+            color: var(--dark-text);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(30, 144, 255, 0.15);
+            overflow: hidden;
+            border: 2px solid var(--blue);
+        }
+
+        header {
+            background: linear-gradient(to right, var(--yellow), var(--green));
+            padding: 25px;
+            text-align: center;
+            border-bottom: 3px solid var(--blue);
+        }
+
+        h1 {
+            color: var(--blue);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .server-info {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px auto;
+            max-width: 800px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .server-details {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .server-detail-item {
+            background: var(--blue);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .server-ip {
+            background: var(--green);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .server-ip:hover {
+            transform: scale(1.05);
+            background: var(--yellow);
+            color: #333;
+        }
+
+        /* 新增的视频区域样式 */
+        .video-section {
+            padding: 30px;
+            background: linear-gradient(to bottom, #f9f9f9, #fff);
+            border-bottom: 2px dashed var(--green);
+        }
+
+        .video-title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--blue);
+            font-size: 1.8rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .video-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(to right, var(--yellow), var(--green));
+            border-radius: 2px;
+        }
+
+        .video-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #000;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .video-player {
+            width: 100%;
+            height: 450px;
+            display: block;
+        }
+
+        .video-description {
+            max-width: 800px;
+            margin: 20px auto 0;
+            padding: 15px;
+            background: rgba(30, 144, 255, 0.05);
+            border-radius: 8px;
+            color: #555;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .search-section {
+            padding: 25px;
+            background: var(--light-bg);
+            border-bottom: 1px solid var(--table-border);
+        }
+
+        .search-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .search-box {
+            display: flex;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(50, 205, 50, 0.2);
+        }
+
+        #searchInput {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            font-size: 1rem;
+            outline: none;
+            background: white;
+            color: #333;
+        }
+
+        #searchButton {
+            background: linear-gradient(to right, var(--blue), var(--green));
+            color: white;
+            border: none;
+            padding: 0 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #searchButton:hover {
+            background: linear-gradient(to right, var(--green), var(--blue));
+        }
+
+        .search-info {
+            color: #666;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        .plugins-section {
+            padding: 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--blue);
+            font-size: 1.8rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(to right, var(--yellow), var(--green));
+            border-radius: 2px;
+        }
+
+        .plugins-table-container {
+            overflow-x: auto;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        thead {
+            background: linear-gradient(to right, var(--blue), var(--green));
+            color: white;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+            border-bottom: 2px solid var(--table-border);
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--table-border);
+            vertical-align: top;
+        }
+
+        tbody tr {
+            transition: background-color 0.2s ease;
+        }
+
+        tbody tr:hover {
+            background-color: rgba(255, 215, 0, 0.1);
+        }
+
+        .plugin-name {
+            color: var(--green);
+            font-weight: bold;
+            min-width: 180px;
+        }
+
+        .plugin-description {
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .plugin-date {
+            color: #888;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            min-width: 140px;
+        }
+
+        .plugin-features {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .features-list {
+            list-style: none;
+            margin: 5px 0 0 0;
+            padding-left: 0;
+        }
+
+        .features-list li {
+            padding: 2px 0;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        .features-list li:before {
+            content: '•';
+            color: var(--blue);
+            position: absolute;
+            left: 0;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #888;
+            font-size: 1.1rem;
+            display: none;
+        }
+
+        .total-plugins {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            background: linear-gradient(to right, var(--blue), var(--green));
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 0.85rem;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .server-details {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .server-detail-item {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+
+            .video-player {
+                height: 300px;
+            }
+
+            th, td {
+                padding: 10px;
+            }
+
+            .plugin-name, .plugin-date {
+                white-space: normal;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌲 MC树苗生存服务器</h1>
+            <div class="server-info">
+                <div class="server-details">
+                    <div class="server-detail-item">版本: 1.21.0</div>
+                    <div class="server-detail-item">类型: 生电养老服</div>
+                    <div class="server-detail-item">特色: 自定义物品</div>
+                    <div class="server-detail-item server-ip" id="copyIP" data-ip="play.simpfun.cn:30267">IP: play.simpfun.cn:30267 (点击复制)</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 新增的视频展示区域 -->
+        <section class="video-section">
+            <h2 class="video-title">服务器宣传视频</h2>
+            <div class="video-container">
+                <video class="video-player" controls poster="video-poster.jpg">
+                    <source src="server-intro.mp4" type="video/mp4">
+                    您的浏览器不支持视频播放，请使用现代浏览器如Chrome、Firefox或Edge
+                </video>
+            </div>
+            <div class="video-description">
+                <p>欢迎来到MC树苗生存服务器！本视频将展示我们的特色玩法、自定义物品系统和社区氛围。</p>
+                <p>服务器版本：1.21.0 | 类型：生电养老服 | 特色：自定义物品玩法 | IP：play.simpfun.cn:30267</p>
+            </div>
+        </section>
+
+        <section class="search-section">
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="搜索插件名称或功能描述...">
+                    <button id="searchButton">搜索</button>
+                </div>
+                <p class="search-info">直接在下面的表格中查看所有插件，或使用搜索功能快速定位</p>
+            </div>
+        </section>
+
+        <section class="plugins-section">
+            <h2 class="section-title">服务器插件列表</h2>
+
+            <div class="plugins-table-container">
+                <table id="pluginsTable">
+                    <thead>
+                        <tr>
+                            <th style="width: 20%;">插件名称</th>
+                            <th style="width: 50%;">功能描述</th>
+                            <th style="width: 15%;">主要功能</th>
+                            <th style="width: 15%;">更新日期</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pluginsTableBody">
+                        <!-- 插件行将通过JavaScript动态生成 -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="no-results" id="noResults">
+                未找到匹配的插件，请尝试其他关键词。
+            </div>
+
+            <div class="total-plugins">
+                共 <span id="pluginCount">0</span> 个插件
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 MC树苗生存服务器 | 版本: 1.21.0 生电养老服 | IP: play.simpfun.cn:30267</p>
+            <p>插件功能描述仅供参考，具体以服务器实际配置为准</p>
+        </footer>
+    </div>
+
+    <script>
+        // 完整的插件数据
+        const plugins = [
+            {
+                id: 1,
+                name: "BKCommonLib",
+                date: "2026-02-20",
+                description: "基础插件库，为许多其他插件提供底层支持和API接口。",
+                features: ["通用API接口", "性能优化", "服务器稳定性", "多版本支持"]
+            },
+            {
+                id: 2,
+                name: "Citizens",
+                date: "2026-02-22",
+                description: "NPC系统插件，允许创建和管理NPC，用于任务、商店、剧情等。",
+                features: ["创建NPC", "自定义行为", "任务系统", "路径点设置"]
+            },
+            {
+                id: 3,
+                name: "CoreProtect",
+                date: "2026-02-22",
+                description: "方块记录和回滚插件，防止恶意破坏并恢复意外修改。",
+                features: ["方块记录", "回滚功能", "防破坏", "查询日志"]
+            },
+            {
+                id: 4,
+                name: "DeluxeMenus",
+                date: "2026-02-13",
+                description: "强大的菜单创建插件，可以创建自定义GUI菜单。",
+                features: ["GUI菜单", "条件显示", "执行命令", "样式自定义"]
+            },
+            {
+                id: 5,
+                name: "Dominion",
+                date: "2026-02-21",
+                description: "领地管理插件，保护玩家建筑和领地安全。",
+                features: ["创建领地", "权限设置", "防破坏", "领地交易"]
+            },
+            {
+                id: 6,
+                name: "EconomyShopGUI",
+                date: "2026-02-15",
+                description: "经济商店GUI，提供美观的GUI界面进行物品买卖。",
+                features: ["GUI商店", "价格设置", "多种货币", "分类管理"]
+            },
+            {
+                id: 7,
+                name: "Essentials",
+                date: "2026-02-18",
+                description: "基础功能插件，提供基本的服务器管理功能和玩家命令。",
+                features: ["基础命令", "传送系统", "物品修复", "聊天格式"]
+            },
+            {
+                id: 8,
+                name: "ExoticGarden",
+                date: "2026-02-14",
+                description: "扩展植物和食物系统，添加多种新植物和食物。",
+                features: ["新植物", "新食物", "农业扩展", "自定义生长"]
+            },
+            {
+                id: 9,
+                name: "ExtraTools",
+                date: "2026-02-16",
+                description: "额外工具插件，添加实用的工具和功能。",
+                features: ["实用工具", "游戏增强", "自定义属性", "耐久系统"]
+            },
+            {
+                id: 10,
+                name: "GuizhanLibPlugin",
+                date: "2026-02-17",
+                description: "插件库支持，为部分中文插件提供运行环境。",
+                features: ["中文支持", "API接口", "更新检查", "依赖管理"]
+            },
+            {
+                id: 11,
+                name: "InfinityExpansion",
+                date: "2026-02-19",
+                description: "Slimefun扩展，添加更多机器、资源和发电机。",
+                features: ["扩展内容", "新机器", "新发电机", "科技树"]
+            },
+            {
+                id: 12,
+                name: "IridiumSkyblock",
+                date: "2026-02-22",
+                description: "空岛生存插件，提供完整的空岛生存体验。",
+                features: ["空岛管理", "等级系统", "团队管理", "任务挑战"]
+            },
+            {
+                id: 13,
+                name: "KeepInventory",
+                date: "2026-02-12",
+                description: "死亡不掉落插件，控制玩家死亡后的物品保留规则。",
+                features: ["保留物品", "经验保留", "世界规则", "权限控制"]
+            },
+            {
+                id: 14,
+                name: "LiteAnnouncer",
+                date: "2026-02-12",
+                description: "公告插件，定时向玩家广播服务器消息。",
+                features: ["定时广播", "自定义消息", "多种模式", "权限组公告"]
+            },
+            {
+                id: 15,
+                name: "LiteSignIn",
+                date: "2026-02-21",
+                description: "签到系统，鼓励玩家每日登录领取奖励。",
+                features: ["每日签到", "连续奖励", "自定义奖励", "排行榜"]
+            },
+            {
+                id: 16,
+                name: "LoginTo",
+                date: "2026-02-13",
+                description: "登录插件，提供二级密码或登录保护功能。",
+                features: ["二级密码", "会话管理", "防盗号", "注册系统"]
+            },
+            {
+                id: 17,
+                name: "LuckPerms",
+                date: "2026-02-12",
+                description: "权限管理插件，管理玩家和用户组的权限。",
+                features: ["权限系统", "用户组管理", "权限继承", "前后缀设置"]
+            },
+            {
+                id: 18,
+                name: "My_Worlds",
+                date: "2026-02-22",
+                description: "多世界管理插件，创建和管理多个世界。",
+                features: ["多世界管理", "世界生成", "规则配置", "传送管理"]
+            },
+            {
+                id: 19,
+                name: "MythicMobs",
+                date: "2026-02-19",
+                description: "自定义怪物插件，创建具有特殊能力的怪物。",
+                features: ["自定义怪物", "技能系统", "装备掉落", "BOSS战"]
+            },
+            {
+                id: 20,
+                name: "PlaceholderAPI",
+                date: "2026-02-12",
+                description: "占位符API，为其他插件提供变量支持。",
+                features: ["变量接口", "插件支持", "自定义占位符", "显示优化"]
+            },
+            {
+                id: 21,
+                name: "PlayerParticles",
+                date: "2026-02-20",
+                description: "玩家粒子效果，允许玩家装备粒子效果。",
+                features: ["粒子效果", "跟随玩家", "效果自定义", "权限控制"]
+            },
+            {
+                id: 22,
+                name: "PlayerPoints",
+                date: "2026-02-21",
+                description: "点券系统，提供玩家积分经济系统。",
+                features: ["积分系统", "API接口", "积分交易", "商店支持"]
+            },
+            {
+                id: 23,
+                name: "PlayerTitle",
+                date: "2026-02-15",
+                description: "玩家称号系统，允许玩家获得和使用称号。",
+                features: ["称号系统", "属性加成", "称号展示", "获取条件"]
+            },
+            {
+                id: 24,
+                name: "PluginMetrics",
+                date: "2026-02-16",
+                description: "插件数据统计，收集插件使用数据帮助开发者改进。",
+                features: ["使用统计", "性能监控", "错误报告", "使用分析"]
+            },
+            {
+                id: 25,
+                name: "Quests",
+                date: "2026-02-17",
+                description: "任务系统，创建和管理玩家任务。",
+                features: ["任务系统", "多种类型", "任务奖励", "进度追踪"]
+            },
+            {
+                id: 26,
+                name: "QuickShop-Hikari",
+                date: "2026-02-18",
+                description: "商店插件，允许玩家创建物品商店进行交易。",
+                features: ["箱子商店", "物品买卖", "商店管理", "经济集成"]
+            },
+            {
+                id: 27,
+                name: "RoseGarden",
+                date: "2026-02-19",
+                description: "花园美化插件，添加多种花卉和装饰植物。",
+                features: ["新花卉", "装饰植物", "生长效果", "环境美化"]
+            },
+            {
+                id: 28,
+                name: "ServerCleaner",
+                date: "2026-02-20",
+                description: "服务器清理，自动清理掉落物和无效实体。",
+                features: ["清理掉落物", "清理实体", "定时清理", "清理通知"]
+            },
+            {
+                id: 29,
+                name: "SkinsRestorer",
+                date: "2026-02-14",
+                description: "皮肤恢复，为离线模式服务器提供皮肤显示。",
+                features: ["离线皮肤", "皮肤设置", "皮肤库", "自定义皮肤"]
+            },
+            {
+                id: 30,
+                name: "Slimefun",
+                date: "2026-02-22",
+                description: "科技扩展，添加大量机器、物品和科技树。",
+                features: ["科技树", "机器系统", "自定义物品", "研究系统"]
+            },
+            {
+                id: 31,
+                name: "TAB",
+                date: "2026-02-21",
+                description: "玩家列表管理，自定义玩家列表显示格式。",
+                features: ["玩家列表", "前后缀", "分组管理", "动态更新"]
+            },
+            {
+                id: 32,
+                name: "TrMenu",
+                date: "2026-02-13",
+                description: "菜单插件，创建功能丰富的GUI菜单。",
+                features: ["高级菜单", "脚本支持", "条件判断", "多级菜单"]
+            },
+            {
+                id: 33,
+                name: "TreeAssist",
+                date: "2026-02-22",
+                description: "树木助手，优化树木砍伐和生长机制。",
+                features: ["一键砍树", "生长控制", "树叶清除", "保护机制"]
+            }
+        ];
+
+        // 等待DOM加载完成
+        document.addEventListener('DOMContentLoaded', function() {
+            const pluginsTableBody = document.getElementById('pluginsTableBody');
+            const searchInput = document.getElementById('searchInput');
+            const searchButton = document.getElementById('searchButton');
+            const noResultsEl = document.getElementById('noResults');
+            const pluginCountEl = document.getElementById('pluginCount');
+
+            // 更新插件数量
+            pluginCountEl.textContent = plugins.length;
+
+            // 复制IP地址功能
+            const copyIPEl = document.getElementById('copyIP');
+            if (copyIPEl) {
+                copyIPEl.addEventListener('click', function() {
+                    const ip = this.getAttribute('data-ip');
+                    navigator.clipboard.writeText(ip).then(() => {
+                        const originalText = this.textContent;
+                        this.textContent = 'IP已复制!';
+                        this.style.background = 'var(--yellow)';
+                        setTimeout(() => {
+                            this.textContent = originalText;
+                            this.style.background = 'var(--green)';
+                        }, 1500);
+                    });
+                });
+            }
+
+            // 渲染插件表格
+            function renderPluginsTable(pluginsArray) {
+                pluginsTableBody.innerHTML = '';
+
+                if (pluginsArray.length === 0) {
+                    noResultsEl.style.display = 'block';
+                    return;
+                } else {
+                    noResultsEl.style.display = 'none';
+                }
+
+                pluginsArray.forEach(plugin => {
+                    const row = document.createElement('tr');
+
+                    // 生成功能列表HTML
+                    let featuresHtml = '<ul class="features-list">';
+                    plugin.features.forEach(feature => {
+                        featuresHtml += `<li>${feature}</li>`;
+                    });
+                    featuresHtml += '</ul>';
+
+                    row.innerHTML = `
+                        <td class="plugin-name">${plugin.name}</td>
+                        <td class="plugin-description">${plugin.description}</td>
+                        <td class="plugin-features">${featuresHtml}</td>
+                        <td class="plugin-date">${plugin.date}</td>
+                    `;
+
+                    pluginsTableBody.appendChild(row);
+                });
+            }
+
+            // 初始渲染所有插件
+            renderPluginsTable(plugins);
+
+            // 搜索功能
+            function performSearch() {
+                const keyword = searchInput.value.trim().toLowerCase();
+
+                if (!keyword) {
+                    // 如果搜索框为空，显示所有插件
+                    renderPluginsTable(plugins);
+                    return;
+                }
+
+                // 过滤插件
+                const filteredPlugins = plugins.filter(plugin => {
+                    // 搜索插件名称
+                    if (plugin.name.toLowerCase().includes(keyword)) {
+                        return true;
+                    }
+
+                    // 搜索插件描述
+                    if (plugin.description.toLowerCase().includes(keyword)) {
+                        return true;
+                    }
+
+                    // 搜索功能列表
+                    for (let i = 0; i < plugin.features.length; i++) {
+                        if (plugin.features[i].toLowerCase().includes(keyword)) {
+                            return true;
+                        }
+                    }
+
+                    return false;
+                });
+
+                // 渲染过滤后的插件
+                renderPluginsTable(filteredPlugins);
+
+                // 更新插件数量显示
+                pluginCountEl.textContent = filteredPlugins.length;
+            }
+
+            // 事件监听：点击搜索按钮
+            searchButton.addEventListener('click', performSearch);
+
+            // 事件监听：按回车键搜索
+            searchInput.addEventListener('keyup', (event) => {
+                if (event.key === 'Enter') {
+                    performSearch();
+                }
+            });
+
+            // 事件监听：输入时实时搜索
+            searchInput.addEventListener('input', performSearch);
+        });
+    </script>
+</body>
+</html>
